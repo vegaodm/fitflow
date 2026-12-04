@@ -76,6 +76,10 @@
       <li data-i18n="sup.start.b3" data-i18n-html><strong>Sleep</strong> (right) — log a night and
       see what moves it.</li>
     </ul>
+    <p data-i18n="sup.start.swipe" data-i18n-html>Swiping turns the page: drag left or right from the
+    <strong>top of the screen</strong> and the next tab slides in, in the same order as the bar. It is
+    deliberate rather than global — the lists below have their own swipes (a run row reveals Delete),
+    so the gesture is claimed where nothing else wants it.</p>
     <p data-i18n="sup.start.settings" data-i18n-html>Settings is the <strong>gear at the right end of
     the top bar</strong> on the Food tab; Stats sits at the other end. It is not a fourth tab: the
     three tab slots belong to the three features.</p>
@@ -88,8 +92,9 @@
     foods you eat most, and the foods you added yourself, sit above the reference library under
     <strong>Often used</strong>; everything else stays alphabetical below it. Searching keeps that
     order, and a category chip filters both lists, so a usual breakfast is never buried in the
-    matches. The meal form itself opens with the top twelve as a grid — three rows of four — so a
-    usual breakfast is one tap from the diary.</p>
+    matches. The meal form itself opens with the top twelve as a grid — three rows of four — and the
+    grid takes several: tap milk, bread and an egg and the save button reads <strong>Add 3</strong>.
+    Each food becomes its own entry with its usual portion, in one write.</p>
   </section>
 
   <section>
@@ -124,9 +129,8 @@
     Files app. Restoring replaces the current database with that file, so back up before you restore
     something old.</p>
     <div class="note" data-i18n="sup.backup.note">The running tab still has no import of its own
-    — one path over the shared file is enough. There is one rescue hatch for the old app, and it
-    lives here: your RunningAir runs can be imported from Settings → Backup. The next section has
-    the steps.</div>
+    — one path over the shared file is enough. A single run from another app comes in here instead:
+    Settings → Backup → Import GPX run. The next section has the steps.</div>
     <p style="margin-top:14px"><span data-i18n="sup.backup.p2a">Your photos and voice notes are
     separate files under</span>
     <span class="path">Files → On My iPhone → FitFlow → FitFlow</span>.
@@ -135,31 +139,34 @@
   </section>
 
   <section>
-    <h2 data-i18n="sup.runningair.title">Importing your runs from RunningAir</h2>
-    <p data-i18n="sup.runningair.p1" data-i18n-html>Runs recorded in RunningAir can be brought
-    across. In RunningAir, tap the share icon in the top bar (<em>Export Database</em>) and save the
-    file somewhere you can reach. Then in Spendly FitFlow open <strong>Settings → Backup → Import
-    RunningAir runs</strong> and pick that <code>running.sqlite</code>.</p>
-    <p data-i18n="sup.runningair.p2">Only runs are copied: the route, its points and the post-run
-    notes. Your meals, your nights and your profile stay exactly as they are, and a run you already
-    have is skipped — picking the same file twice writes nothing twice.</p>
-    <p data-i18n="sup.runningair.p3">A recording that was never finished is not a run, so leftover
-    ones are counted and not imported.</p>
-    <div class="note" data-i18n="sup.runningair.note">Imported runs carry no calorie figure.
-    RunningAir never measured one, and this app will not invent one from today's profile.</div>
+    <h2 data-i18n="sup.runningair.title">Importing a run from another app</h2>
+    <p data-i18n="sup.runningair.p1" data-i18n-html>A run recorded somewhere else can be brought
+    across as a <code>.gpx</code> file — the format every training app and map site writes. In the
+    other app, export the run as GPX, then in Spendly FitFlow open <strong>Settings → Backup →
+    Import GPX run</strong> and pick that file.</p>
+    <p data-i18n="sup.runningair.p2">The route, its points and its elevation are read from the file,
+    and the distance is recomputed from the coordinates rather than trusted. The run then sits in the
+    list, the calendar, the month chart and the GPX export like one recorded in the app. Your meals,
+    your nights and your profile stay exactly as they are, and a file this device already holds is
+    refused instead of imported twice.</p>
+    <p data-i18n="sup.runningair.p3">A GPX file with no <code>&lt;time&gt;</code> elements still
+    imports: the route is there, the pace is not, and the app says so rather than inventing one.</p>
+    <div class="note" data-i18n="sup.runningair.note">Imported runs carry no calorie figure. A GPX
+    file does not know your weight, age and sex on the day you ran, and this app will not guess from
+    today's profile.</div>
     <p data-i18n="sup.runningair.p4">The import sits inside Settings → Backup, so it is part of the
-    Lifetime Membership like the rest of that screen. Nothing is uploaded: the file you pick is read
-    on your device, and a file that is not a RunningAir database is refused with a message.</p>
+    Lifetime Membership like the rest of that screen. Nothing is uploaded: the file you pick is parsed
+    on your device.</p>
   </section>
 
   <section>
     <h2 data-i18n="sup.export.title">Exporting runs, and what the Running top bar does</h2>
     <p data-i18n="sup.export.p1" data-i18n-html>The Running tab's top bar carries one icon at each
-    end, and neither is a word. The <strong>calendar</strong> on the left opens the monthly
-    statistics: the month grid and one row per month. The same grid also sits on the Running home
-    screen, under the live stats, with one green dot per day that holds a run — tapping it opens
-    that screen too. The <strong>export arrow</strong> on the right is the whole batch export, in a
-    single control.</p>
+    end, and neither is a word. The <strong>calendar</strong> on the left opens Statistics: the month
+    grid, one row per year and one row per month. The same grid also sits on the Running home screen,
+    under the live stats, with one green dot per day that holds a run — tapping it opens that screen
+    too. Tap a year for its runs, then swipe left or right to move from month to month. The
+    <strong>export arrow</strong> on the right is the whole batch export, in a single control.</p>
     <p data-i18n="sup.export.p2" data-i18n-html>To export runs, tap the arrow, pick the runs you want
     — tap a row, or swipe it to the right — then tap the arrow again. The share sheet opens with one
     GPX file per run, ready for Files, a message or another app. <strong>Done</strong> leaves the
@@ -174,6 +181,16 @@
     to write, so it produces no file. Record outdoors with Precise Location on and there will be
     one.</div>
   </section>
+
+  <section>
+    <h2 data-i18n="sup.years.title">Yearly totals</h2>
+    <p data-i18n="sup.years.p1" data-i18n-html>Statistics lists <strong>one row per year</strong>
+    under the calendar: the year's distance, its runs and their total time. Tapping a year opens that
+    year's runs, starting at January — or at the earliest month the year has, if you started running
+    later than that — and a swipe moves to the next month.</p>
+    <p data-i18n="sup.years.p2">The totals are summed from the same month rows the page shows, so a
+    year can never disagree with the months underneath it, and a finished run always lands in the
+    year you are in.</p>
 
   <section>
     <h2 data-i18n="sup.run.title">Why a run did not change my calorie budget</h2>
