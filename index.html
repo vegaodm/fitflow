@@ -101,11 +101,11 @@
       compute distance, pace and elevation. It keeps recording with the screen locked so a run is
       not cut short. It is never used at any other time, and it is never sent anywhere.</span></li>
 
-      <li><strong data-i18n="priv.s2.motion.t">Motion &amp; fitness — barometer and activity type.</strong>
+      <li><strong data-i18n="priv.s2.motion.t">Motion &amp; fitness — barometer, activity type and wake time.</strong>
       <span data-i18n="priv.s2.motion.b">The barometer measures altitude while you record a run: it
       is far steadier than GPS altitude, and joining the two is what keeps elevation gain and loss
       honest. The activity type tells iOS the location session is a workout, so it is not throttled.
-      Both readings are used on the device and never sent anywhere.</span></li>
+      Both readings are used on the device and never sent anywhere. If you opt in, activity history is read only while the app is open to suggest a wake time when you forget to stop a sleep session; nothing is saved until you confirm.</span></li>
 
       <li><strong data-i18n="priv.s2.cam.t">Camera.</strong>
       <span data-i18n="priv.s2.cam.b">Only when you choose to photograph a meal. The photo is saved
@@ -124,8 +124,8 @@
       the Lock Screen.</span></li>
 
       <li><strong data-i18n="priv.s2.files.t">Files access.</strong>
-      <span data-i18n="priv.s2.files.b">Only when you export or import a backup file, or import an
-      old RunningAir database, that you picked yourself.</span></li>
+      <span data-i18n="priv.s2.files.b">Only when you export or import a backup file, or import a
+      GPX file that you picked yourself.</span></li>
     </ul>
     <p data-i18n="priv.s2.outro">You can revoke any of these in iOS Settings at any time. The
     features that need them stop working; the rest of the app keeps working, and your existing data
@@ -189,8 +189,8 @@
     locally, it stays local.</p>
     <p data-i18n="priv.s6.p2">The app also keeps short-lived copies in its own temporary folders
     while a backup is being written or restored, and clears them afterwards.</p>
-    <p data-i18n="priv.s6.p3">Importing an old RunningAir database reads that file once and writes
-    only its runs into this database. Nothing else from it is kept.</p>
+    <p data-i18n="priv.s6.p3">Importing a GPX file reads that file once and writes one run into
+    this database. Nothing else is taken from it.</p>
   </section>
 
   <section>
